@@ -88,9 +88,9 @@ export function HowItWorks() {
           </h2>
         </div>
 
-        <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:gap-6 lg:grid-cols-4">
+        <div className="mt-10 grid items-stretch gap-4 sm:grid-cols-2 lg:gap-5 lg:grid-cols-4">
           {STEPS.map((s, i) => (
-            <div key={s.n}>{renderCard(s, i * 0.1)}</div>
+            <div key={s.n} className="h-full min-w-0">{renderCard(s, i * 0.1)}</div>
           ))}
         </div>
 

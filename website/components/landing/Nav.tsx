@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
-import { BrandLogotype } from "@/components/brand/Brand";
+import { UploadedLogo } from "@/components/brand/UploadedLogo";
 import { useLanguage, type Lang } from "./LanguageContext";
 import { useTheme } from "./ThemeContext";
 import { useWaitlist } from "./WaitlistContext";
@@ -53,7 +53,7 @@ export function Nav() {
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-[70] focus:rounded-lg focus:bg-background focus:px-4 focus:py-3 focus:text-foreground">{lang === "NL" ? "Naar hoofdinhoud" : "Skip to content"}</a>
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link href="/" aria-label="Dongy home" className="flex shrink-0 items-center">
-          <BrandLogotype size={24} />
+          <UploadedLogo className={cn("h-6 w-auto shrink-0", solid ? "text-[#055548] dark:text-white" : "text-white")} />
         </Link>
 
         <nav className="hidden items-center gap-5 text-sm font-medium lg:flex">
@@ -131,7 +131,7 @@ export function Nav() {
                 </DialogPrimitive.Title>
 
                 <div className="flex h-16 items-center justify-between border-b border-border px-6">
-                  <BrandLogotype size={24} />
+                  <UploadedLogo className="h-6 w-auto text-[#055548] dark:text-white" />
                   <DialogPrimitive.Close
                     aria-label={t("nav_menu_close")}
                     className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-secondary hover:bg-accent"

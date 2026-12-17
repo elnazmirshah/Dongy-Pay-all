@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { BrandWatermark } from "@/components/brand/Brand";
-import { BrandLockup } from "@/components/brand/BrandLockup";
+import { UploadedLogo } from "@/components/brand/UploadedLogo";
 import { useLanguage } from "./LanguageContext";
 
 export function Footer() {
@@ -31,7 +31,7 @@ export function Footer() {
       <div className="relative mx-auto max-w-7xl px-6 py-16">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <BrandLockup tagline />
+            <UploadedLogo className="h-9 w-auto max-w-full text-[#055548] dark:text-white" />
             <p className="mt-4 max-w-xs text-sm text-muted-foreground">{t("footer_tag")}</p>
 
           </div>

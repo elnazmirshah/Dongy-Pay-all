@@ -2,6 +2,7 @@
 import { ArrowRight, Sparkles } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
 import { useWaitlist } from "./WaitlistContext";
+import { BillMock } from "./PhoneMocks";
 
 export function Hero() {
   const { lang, t } = useLanguage();
@@ -11,6 +12,7 @@ export function Hero() {
     <section id="top" className="relative -mt-16 flex min-h-[480px] items-center overflow-hidden bg-[#082c22] text-white lg:-mt-20 lg:min-h-[590px]">
       <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center" style={{backgroundImage: "linear-gradient(110deg, rgba(4,21,13,.91), rgba(6,30,20,.75), rgba(0,0,0,.48)), url('/hero-slide-1.jpg')"}} />
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 pt-28 sm:px-8 lg:py-32">
+        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-xs font-medium"><Sparkles size={14} aria-hidden="true" />{t("hero_suffix")}</span>
           <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-7xl">{nl ? "Splits de rekening vóór betaling." : "Split the bill before payment."}</h1>
@@ -20,6 +22,10 @@ export function Hero() {
             <a href="#how" className="inline-flex min-h-12 items-center rounded-full border border-white/40 bg-white/10 px-5 text-sm font-semibold hover:bg-white/20">{t("hero_secondary")}</a>
           </div>
           <p className="mt-4 text-sm text-white/80">{nl ? "Pilotprogramma · Nog niet algemeen beschikbaar" : "Pilot programme · Not yet generally available"}</p>
+        </div>
+        <div className="flex justify-center lg:justify-end" aria-hidden="true">
+          <div className="w-full max-w-[246px]"><BillMock /></div>
+        </div>
         </div>
       </div>
     </section>
