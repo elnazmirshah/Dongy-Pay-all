@@ -1,4 +1,3 @@
-import { SplitDemo } from "@/components/landing/Calculators";
 import { Faq } from "@/components/landing/Faq";
 import type { Metadata } from "next";
 import { Benefits } from "@/components/landing/Benefits";
@@ -23,7 +22,6 @@ export default function HomePage() {
         <Intro />
         <PainPoints />
         <HowItWorks />
-        <SplitDemo />
         <Benefits />
         <TargetAudience />
         <Faq />

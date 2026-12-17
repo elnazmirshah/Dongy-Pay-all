@@ -36,7 +36,7 @@ export function Nav() {
     { href: "/#about", label: t("nav_about") },
     { href: "/#how", label: t("nav_for_restaurants") },
     { href: "/pricing", label: t("nav_pricing") },
-    { href: "/demo", label: "Demo" },
+    { href: "/demo", label: lang === "NL" ? "Probeer de demo" : "Try Demo" },
   ];
 
   const active = (href: string) => href === "/pricing" ? pathname.startsWith("/pricing") : href === pathname;
@@ -61,7 +61,7 @@ export function Nav() {
             const isAnchor = l.href.startsWith("#") || l.href === "/demo";
             const Cmp: typeof Link | "a" = isAnchor ? "a" : Link;
             return (
-              <Cmp key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined} className={cn("hover:opacity-80", active(l.href) && "underline underline-offset-8")}>
+              <Cmp key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined} className={cn(l.href === "/demo" ? "inline-flex min-h-11 items-center rounded-full border border-current px-4 font-semibold transition-colors hover:opacity-80" : "hover:opacity-80", active(l.href) && "underline underline-offset-8")}>
                 {l.label}
               </Cmp>
             );
