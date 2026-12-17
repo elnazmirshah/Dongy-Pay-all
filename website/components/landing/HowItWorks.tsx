@@ -3,7 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
 import { useWaitlist } from "./WaitlistContext";
-import { BillMock, PayMock, ScanMock, SplitMock } from "./PhoneMocks";
+import { BillScreenshot, PaymentScreenshot, QRStand, SelectionScreenshot } from "./HowItWorksMedia";
 import { FeatureCard } from "./FeatureCard";
 
 type Step = {
@@ -18,7 +18,7 @@ type Step = {
 const STEPS: Step[] = [
   {
     n: "01",
-    Mock: ScanMock,
+    Mock: QRStand,
     title_en: "Scan",
     title_nl: "Scan",
     body_en: "Guests scan the QR code on their table.",
@@ -26,7 +26,7 @@ const STEPS: Step[] = [
   },
   {
     n: "02",
-    Mock: BillMock,
+    Mock: BillScreenshot,
     title_en: "View the Bill",
     title_nl: "Bekijk de rekening",
     body_en: "The live restaurant bill opens directly on each guest's phone.",
@@ -34,7 +34,7 @@ const STEPS: Step[] = [
   },
   {
     n: "03",
-    Mock: SplitMock,
+    Mock: SelectionScreenshot,
     title_en: "Select & Tip",
     title_nl: "Kies & Fooi",
     body_en:
@@ -43,7 +43,7 @@ const STEPS: Step[] = [
   },
   {
     n: "04",
-    Mock: PayMock,
+    Mock: PaymentScreenshot,
     title_en: "Pay Directly",
     title_nl: "Direct betalen",
     body_en:
