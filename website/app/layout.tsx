@@ -17,11 +17,11 @@ const nunitoSans = Nunito_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dongypay.com"),
-  title: "DongyPay | Split before payment",
+  title: "Dongy | Smart restaurant solutions",
   description:
-    "Dongy is a dedicated split-before-payment platform for group dining. Guests scan, split, and pay their share directly — faster tables, fewer errors, more tips.",
+    "Digital payments, menus, ordering, digital menu boards and proposed AI assistants for modern restaurants.",
   openGraph: {
-    title: "Dongy — Split the Bill Before Payment",
+    title: "Dongy — Smarter Solutions for Modern Restaurants",
     description:
       "Invite-only waitlist. A proposed six-month pilot for selected restaurants and cafés.",
     url: "/",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dongy — Split the Bill Before Payment",
+    title: "Dongy — Smarter Solutions for Modern Restaurants",
     description:
       "Invite-only waitlist. A proposed six-month pilot for selected restaurants and cafés.",
     images: ["/brand/og-image.png"],
@@ -49,10 +49,7 @@ export const metadata: Metadata = {
 const themeInitScript = `
 (function () {
   try {
-    var stored = localStorage.getItem('dongy-theme');
-    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var theme = (stored === "dark" || stored === "light") ? stored : (prefersDark ? 'dark' : 'light');
-    if (theme === 'dark') document.documentElement.classList.add('dark');
+    document.documentElement.classList.add("dark");
     var lang = localStorage.getItem('dongy-lang');
     if (lang === 'NL' || lang === 'EN') document.documentElement.lang = lang.toLowerCase();
   } catch (_) {}
@@ -61,7 +58,7 @@ const themeInitScript = `
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html suppressHydrationWarning lang="en" className={`${inter.variable} ${nunitoSans.variable}`}>
+    <html suppressHydrationWarning lang="en" className={`dark ${inter.variable} ${nunitoSans.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

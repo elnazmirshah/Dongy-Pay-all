@@ -1,4 +1,3 @@
-import type { MetadataRoute } from "next";
-export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/pricing", "/pricing/card-fees", "/privacy", "/terms"].map(path => ({url: `https://dongypay.com${path || "/"}`}));
-}
+import type {MetadataRoute} from "next";
+import {SOLUTIONS} from "@/lib/solutions";
+export default function sitemap():MetadataRoute.Sitemap{return ["","/pricing","/privacy","/terms",...SOLUTIONS.map(s=>"/solutions/"+s.slug)].map(path=>({url:"https://dongypay.com"+(path||"/")}));}

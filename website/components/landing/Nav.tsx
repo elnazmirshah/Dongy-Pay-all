@@ -3,17 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
-import { Dialog as DialogPrimitive } from "radix-ui";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { Dialog as DialogPrimitive, DropdownMenu } from "radix-ui";
 import { UploadedLogo } from "@/components/brand/UploadedLogo";
 import { useLanguage, type Lang } from "./LanguageContext";
-import { useTheme } from "./ThemeContext";
+import { SOLUTIONS, copy, statusLabel } from "@/lib/solutions";
+import { SolutionIcon } from "./Solutions";
 import { useWaitlist } from "./WaitlistContext";
 import { cn } from "@/lib/utils";
 
 export function Nav() {
   const { lang, setLang, t } = useLanguage();
-  const { theme, toggle } = useTheme();
   const { open } = useWaitlist();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -35,6 +35,7 @@ export function Nav() {
     { href: "/", label: t("nav_home") },
     { href: "/#about", label: t("nav_about") },
     { href: "/#how", label: t("nav_for_restaurants") },
+    { href: "/#solutions", label: lang === "NL" ? "Oplossingen" : "Solutions" },
     { href: "/pricing", label: t("nav_pricing") },
     { href: "/demo", label: lang === "NL" ? "Probeer de demo" : "Try Demo" },
   ];
@@ -56,8 +57,9 @@ export function Nav() {
           <UploadedLogo className={cn("h-7 w-auto shrink-0 lg:h-8", solid ? "text-[#055548] dark:text-white" : "text-white")} />
         </Link>
 
-        <nav className="hidden items-center gap-5 text-sm font-medium xl:flex">
+        <nav className="hidden items-center gap-4 text-sm font-medium xl:flex">
           {links.map((l) => {
+            if(l.href === "/#solutions") return <SolutionsMenu key={l.href} lang={lang} active={pathname.startsWith("/solutions/")} />;
             const isAnchor = l.href.startsWith("#") || l.href === "/demo";
             const Cmp: typeof Link | "a" = isAnchor ? "a" : Link;
             return (
@@ -72,19 +74,6 @@ export function Nav() {
           <div className="hidden xl:inline-flex">
             <LangSwitcher lang={lang} setLang={setLang} scrolled={solid} />
           </div>
-
-          <button
-            onClick={toggle}
-            aria-label={lang === "NL" ? "Thema wijzigen" : "Toggle theme"}
-            className={cn(
-              "hidden h-11 w-11 items-center justify-center rounded-full border transition-colors xl:inline-flex",
-              solid
-                ? "border-border bg-secondary hover:bg-accent"
-                : "border-white/30 bg-white/10 hover:bg-white/20",
-            )}
-          >
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
 
           <button
             onClick={open}
@@ -142,6 +131,7 @@ export function Nav() {
 
                 <nav className="overflow-y-auto flex flex-1 flex-col gap-1 px-4 py-6">
                   {links.map((l) => {
+                    if(l.href === "/#solutions") return <div key={l.href} className="my-2 rounded-xl border border-border p-3"><DialogPrimitive.Close asChild><Link href="/#solutions" className="flex min-h-11 items-center gap-2 font-semibold">{l.label}<ArrowRight size={16}/></Link></DialogPrimitive.Close>{[0,1].map(group=><div key={group} className="mt-3"><p className="px-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{lang==="NL"?(group===0?"Gastervaring":"Slimme bedrijfsvoering"):(group===0?"Guest experience":"Smart operations")}</p>{SOLUTIONS.filter(s=>s.group===group).map(s=><DialogPrimitive.Close key={s.slug} asChild><Link href={"/solutions/"+s.slug} className="flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 text-sm font-medium hover:bg-accent"><span className="shrink-0 text-primary"><SolutionIcon solution={s} size={17}/></span><span>{copy(s,lang).title}{s.status==="soon"&&<span className="block text-xs text-primary">{lang==="NL"?"Binnenkort":"Coming soon"}</span>}</span></Link></DialogPrimitive.Close>)}</div>)}</div>;
                     const isAnchor = l.href.startsWith("#") || l.href === "/demo";
                     const Cmp: typeof Link | "a" = isAnchor ? "a" : Link;
                     return (
@@ -161,13 +151,6 @@ export function Nav() {
                 <div className="border-t border-border px-6 py-5">
                   <div className="mb-4 flex items-center justify-between">
                     <LangSwitcher lang={lang} setLang={setLang} scrolled />
-                    <button
-                      onClick={toggle}
-                      aria-label={lang === "NL" ? "Thema wijzigen" : "Toggle theme"}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-secondary hover:bg-accent"
-                    >
-                      {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-                    </button>
                   </div>
                   <DialogPrimitive.Close asChild>
                     <button
@@ -225,4 +208,13 @@ function LangSwitcher({
       ))}
     </div>
   );
+}
+
+function SolutionsMenu({lang,active}:{lang:Lang;active:boolean}){
+ const nl=lang==="NL";
+ return <DropdownMenu.Root>
+ <DropdownMenu.Trigger className={cn("inline-flex min-h-11 items-center gap-1 rounded-lg px-1 font-medium hover:text-primary",active&&"underline underline-offset-8")} aria-label={nl?"Oplossingen":"Solutions"}>{nl?"Oplossingen":"Solutions"}<ChevronDown size={15} aria-hidden="true"/></DropdownMenu.Trigger>
+ <DropdownMenu.Portal><DropdownMenu.Content align="center" sideOffset={12} collisionPadding={16} className="z-[70] w-[min(580px,calc(100vw-32px))] rounded-2xl border border-border bg-popover p-4 text-popover-foreground shadow-xl outline-none">
+ <div className="grid gap-3 sm:grid-cols-2">{[0,1].map(group=><DropdownMenu.Group key={group}><DropdownMenu.Label className="px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{nl?(group===0?"Gastervaring":"Slimme bedrijfsvoering"):(group===0?"Guest experience":"Smart operations")}</DropdownMenu.Label>{SOLUTIONS.filter(s=>s.group===group).map(s=><DropdownMenu.Item key={s.slug} asChild><Link href={"/solutions/"+s.slug} className="flex min-h-14 items-center gap-3 rounded-xl px-3 py-2 text-sm outline-none data-[highlighted]:bg-accent"><span className="shrink-0 text-primary"><SolutionIcon solution={s}/></span><span className="min-w-0 flex-1"><span className="block font-semibold">{copy(s,lang).title}</span>{statusLabel(s,nl)&&<span className="mt-0.5 block text-xs text-muted-foreground">{statusLabel(s,nl)}</span>}</span></Link></DropdownMenu.Item>)}</DropdownMenu.Group>)}</div><DropdownMenu.Separator className="my-3 h-px bg-border"/><DropdownMenu.Item asChild><Link href="/#solutions" className="flex min-h-10 items-center justify-between rounded-lg px-3 text-sm font-semibold text-primary outline-none data-[highlighted]:bg-accent">{nl?"Bekijk alle oplossingen":"View all solutions"}<ArrowRight size={16}/></Link></DropdownMenu.Item>
+ </DropdownMenu.Content></DropdownMenu.Portal></DropdownMenu.Root>;
 }

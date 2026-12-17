@@ -1,3 +1,4 @@
+import { SolutionsSection } from "@/components/landing/Solutions";
 import { Faq } from "@/components/landing/Faq";
 import type { Metadata } from "next";
 import { Benefits } from "@/components/landing/Benefits";
@@ -20,6 +21,7 @@ export default function HomePage() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({"@context":"https://schema.org","@type":"WebSite",name:"DongyPay",url:"https://dongypay.com/",inLanguage:["en","nl"]})}} />
         <Hero />
         <Intro />
+        <SolutionsSection />
         <PainPoints />
         <HowItWorks />
         <Benefits />

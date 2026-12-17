@@ -6,7 +6,7 @@ import { UploadedLogo } from "@/components/brand/UploadedLogo";
 import { useLanguage } from "./LanguageContext";
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const year = new Date().getFullYear();
 
   return (
@@ -40,6 +40,7 @@ export function Footer() {
             <FooterLink href="/">{t("nav_home")}</FooterLink>
             <FooterLink href="/#about">{t("nav_about")}</FooterLink>
             <FooterLink href="/#how">{t("nav_for_restaurants")}</FooterLink>
+            <FooterLink href="/#solutions">{lang === "NL" ? "Oplossingen" : "Solutions"}</FooterLink>
             <FooterLink href="/pricing">{t("footer_pricing")}</FooterLink>
           </FooterCol>
 
