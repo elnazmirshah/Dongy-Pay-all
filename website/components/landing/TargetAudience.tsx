@@ -59,7 +59,7 @@ export function TargetAudience() {
       <FeatureCard
         delay={delay}
         topAccent
-        className="h-full overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md"
+        className="h-full overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
         header={
           <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent text-accent-foreground">
             <Icon size={22} strokeWidth={1.6} />
@@ -72,7 +72,7 @@ export function TargetAudience() {
   };
 
   return (
-    <section className="py-14 md:py-20">
+    <section className="py-12 md:py-20">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-balance text-3xl font-semibold tracking-tight text-gradient md:text-5xl">
@@ -80,9 +80,9 @@ export function TargetAudience() {
           </h2>
         </div>
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:gap-6 lg:grid-cols-4">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:gap-4 xl:grid-cols-4">
           {AUDIENCE.map((a, i) => (
-            <div key={a.title_en}>{renderCard(a, i * 0.09)}</div>
+            <div key={a.title_en} className="h-full min-w-0">{renderCard(a, i * 0.09)}</div>
           ))}
         </div>
 

@@ -12,7 +12,7 @@ export function CtaBanner() {
       <div className="mx-auto max-w-7xl px-6">
         <div
           className="grid gap-8 rounded-[2rem] p-6 sm:p-10 text-white md:grid-cols-[1.4fr_1fr] md:items-center md:gap-12 md:p-14"
-          style={{ background: "#075342" }}
+          style={{ background: "#073a2d" }}
         >
           <div>
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur">
@@ -29,8 +29,8 @@ export function CtaBanner() {
           <div className="flex md:justify-end">
             <button
               onClick={open}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-primary-deep shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg"
-              style={{ color: "var(--primary-deep)" }}
+              className="inline-flex items-center gap-2 min-h-12 rounded-full bg-[#a5e8bd] px-6 py-3 text-base font-semibold text-[#073a2d] transition-colors hover:bg-[#c1f3d0]"
+              style={{ color: "#073a2d" }}
             >
               {t("cta_btn")}
               <ArrowRight size={16} strokeWidth={2} />

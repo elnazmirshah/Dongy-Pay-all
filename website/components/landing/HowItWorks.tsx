@@ -66,7 +66,7 @@ export function HowItWorks() {
         delay={delay}
         media={<Mock />}
         badge={
-          <span className="absolute left-3 top-3 z-[1] rounded-full bg-background/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-primary">
+          <span className="absolute left-3 top-3 z-[1] rounded-full border border-border bg-background px-3 py-1.5 text-xs font-semibold tracking-wide text-primary">
             {stepLabel} {s.n}
           </span>
         }
@@ -79,16 +79,16 @@ export function HowItWorks() {
   return (
     <section
       id="how"
-      className="border-y border-border/60 bg-secondary/60 py-14 md:py-20"
+      className="border-y border-border/60 bg-secondary/60 py-12 md:py-20"
     >
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-balance text-3xl font-semibold tracking-tight text-gradient md:text-5xl">
             {t("how_title")}
           </h2>
         </div>
 
-        <div className="mt-10 grid items-stretch gap-4 sm:grid-cols-2 lg:gap-5 lg:grid-cols-4">
+        <div className="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:gap-6 xl:grid-cols-4">
           {STEPS.map((s, i) => (
             <div key={s.n} className="h-full min-w-0">{renderCard(s, i * 0.1)}</div>
           ))}
@@ -96,7 +96,8 @@ export function HowItWorks() {
 
 
 
-        <div className="mt-14 flex flex-col items-center gap-3">
+        <p className="mx-auto mt-5 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">{lang === "NL" ? "Voorbeeldschermen in het Engels uit verschillende demosessies. De QR-code is ter illustratie." : "Illustrative screenshots from separate demo sessions. The QR code is for illustration."}</p>
+        <div className="mt-8 flex flex-col items-center gap-3">
           <button
             onClick={open}
             className="btn-premium inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"

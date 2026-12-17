@@ -37,25 +37,25 @@
 
 :root {
   --radius: 0.875rem;
-  --background: oklch(0.985 0.004 240);
-  --foreground: oklch(0.20 0.02 250);
+  --background: #f7faf8;
+  --foreground: #192c25;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.20 0.02 250);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.20 0.02 250);
-  --primary: oklch(0.42 0.13 162);
-  --primary-foreground: oklch(0.99 0.004 95);
-  --primary-glow: oklch(0.58 0.15 160);
-  --primary-deep: oklch(0.28 0.08 165);
-  --secondary: oklch(0.965 0.006 240);
+  --primary: #075a43;
+  --primary-foreground: #ffffff;
+  --primary-glow: #087c57;
+  --primary-deep: #073a2d;
+  --secondary: #edf4ef;
   --secondary-foreground: oklch(0.22 0.015 250);
-  --muted: oklch(0.965 0.006 240);
-  --muted-foreground: oklch(0.50 0.02 250);
-  --accent: oklch(0.95 0.03 162);
-  --accent-foreground: oklch(0.32 0.1 162);
+  --muted: #edf4ef;
+  --muted-foreground: #50665a;
+  --accent: #e2f1e7;
+  --accent-foreground: #075a43;
   --destructive: oklch(0.6 0.22 27);
   --destructive-foreground: oklch(0.99 0.003 247);
-  --border: oklch(0.92 0.008 240);
+  --border: #d7e3da;
   --input: oklch(0.92 0.008 240);
   --ring: oklch(0.42 0.13 162);
   /* Official logo colours (public/brand/dongy-mark.svg) */
@@ -69,25 +69,25 @@
 }
 
 .dark {
-  --background: oklch(0.14 0.035 162);
+  --background: #10251c;
   --foreground: oklch(0.97 0.015 160);
-  --card: oklch(0.235 0.05 162);
+  --card: #19372b;
   --card-foreground: oklch(0.97 0.015 160);
   --popover: oklch(0.235 0.05 162);
   --popover-foreground: oklch(0.97 0.015 160);
-  --primary: oklch(0.66 0.18 155);
-  --primary-foreground: oklch(0.10 0.025 162);
-  --primary-glow: oklch(0.78 0.17 158);
+  --primary: #9ce1b5;
+  --primary-foreground: #10251c;
+  --primary-glow: #b7efc9;
   --primary-deep: oklch(0.30 0.10 162);
-  --secondary: oklch(0.22 0.045 162);
+  --secondary: #19372b;
   --secondary-foreground: oklch(0.96 0.015 160);
   --muted: oklch(0.22 0.045 162);
-  --muted-foreground: oklch(0.74 0.03 160);
-  --accent: oklch(0.30 0.08 162);
+  --muted-foreground: #b7ccbf;
+  --accent: #294b39;
   --accent-foreground: oklch(0.94 0.06 160);
   --destructive: oklch(0.62 0.22 27);
   --destructive-foreground: oklch(0.99 0.003 247);
-  --border: oklch(0.32 0.05 162);
+  --border: #3a5546;
   --input: oklch(0.28 0.05 162);
   --ring: oklch(0.66 0.18 155);
   /* Brand greens lifted so the mark reads on the dark background */
@@ -119,16 +119,10 @@
 
 @layer utilities {
   .text-gradient {
-    background: var(--gradient-text);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--foreground);
   }
   .text-gradient-emerald {
-    background: var(--gradient-emerald);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--primary);
   }
   .glass-card {
     background: color-mix(in oklab, var(--card) 75%, transparent);
@@ -138,12 +132,12 @@
     box-shadow: var(--shadow-card);
   }
   .btn-premium {
-    background: var(--gradient-emerald);
+    background: var(--primary);
     color: var(--primary-foreground);
     transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
   }
   .btn-premium:hover {
-    transform: translateY(-1px) scale(1.02);
+    transform: translateY(-1px);
     box-shadow: var(--shadow-elegant);
     filter: brightness(1.05);
   }
@@ -164,6 +158,7 @@
 }
 
 html { scroll-padding-top: 6rem; }
+@layer base { button:not(:disabled) { cursor: pointer; } button, a { touch-action: manipulation; } }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 #top :focus-visible { outline-color: white; }
 .dark { color-scheme: dark; }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { UploadedLogo } from "@/components/brand/UploadedLogo";
@@ -15,21 +15,11 @@ export function Nav() {
   const { lang, setLang, t } = useLanguage();
   const { theme, toggle } = useTheme();
   const { open } = useWaitlist();
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
-  // The transparent/white nav style only works over the homepage's dark hero.
-  // On every other route there's no dark hero, so force the solid style so the
-  // links and brand stay readable at the top of the page (not just after scroll).
-  const solid = scrolled || pathname !== "/";
+  const solid = true; // Use one legible header surface across all routes and themes.
 
   const links: { href: string; label: string }[] = [
     { href: "/", label: t("nav_home") },
@@ -46,30 +36,31 @@ export function Nav() {
       className={cn(
         "sticky top-0 z-50 w-full transition-all duration-300",
         solid
-          ? "h-16 lg:h-20 bg-background/85 backdrop-blur saturate-150 border-b border-border text-foreground"
-          : "h-16 lg:h-20 bg-transparent text-white",
+          ? "h-[72px] border-b border-border bg-background/95 text-foreground backdrop-blur xl:h-20"
+          : "h-16 xl:h-20 bg-transparent text-white",
       )}
     >
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-[70] focus:rounded-lg focus:bg-background focus:px-4 focus:py-3 focus:text-foreground">{lang === "NL" ? "Naar hoofdinhoud" : "Skip to content"}</a>
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link href="/" aria-label="Dongy home" className="flex shrink-0 items-center">
-          <UploadedLogo className={cn("h-6 w-auto shrink-0", solid ? "text-[#055548] dark:text-white" : "text-white")} />
+          <UploadedLogo className="w-[110px] sm:w-[132px] xl:w-[146px]" />
         </Link>
 
-        <nav className="hidden items-center gap-5 text-sm font-medium lg:flex">
+        <nav aria-label={lang === "NL" ? "Hoofdnavigatie" : "Main navigation"} className="hidden items-center gap-4 text-sm font-medium xl:flex 2xl:gap-6">
           {links.map((l) => {
             const isAnchor = l.href.startsWith("#") || l.href === "/demo";
             const Cmp: typeof Link | "a" = isAnchor ? "a" : Link;
             return (
-              <Cmp key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined} className={cn(l.href === "/demo" ? "inline-flex min-h-11 items-center rounded-full border border-current px-4 font-semibold transition-colors hover:opacity-80" : "hover:opacity-80", active(l.href) && "underline underline-offset-8")}>
+              <Cmp key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined} className={cn(l.href === "/demo" ? "inline-flex min-h-11 items-center rounded-full border border-primary px-4 font-semibold text-primary transition-colors hover:bg-accent" : "inline-flex min-h-11 items-center whitespace-nowrap hover:text-primary", active(l.href) && "underline underline-offset-8")}>
                 {l.label}
               </Cmp>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <div className="hidden lg:inline-flex">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <a href="/demo" className="inline-flex min-h-11 items-center rounded-full border border-primary px-3 text-sm font-semibold text-primary hover:bg-accent xl:hidden">{lang === "NL" ? "Demo" : "Try Demo"}</a>
+          <div className="hidden xl:inline-flex">
             <LangSwitcher lang={lang} setLang={setLang} scrolled={solid} />
           </div>
 
@@ -77,7 +68,7 @@ export function Nav() {
             onClick={toggle}
             aria-label={lang === "NL" ? "Thema wijzigen" : "Toggle theme"}
             className={cn(
-              "hidden h-11 w-11 items-center justify-center rounded-full border transition-colors lg:inline-flex",
+              "hidden h-11 w-11 items-center justify-center rounded-full border transition-colors xl:inline-flex",
               solid
                 ? "border-border bg-secondary hover:bg-accent"
                 : "border-white/30 bg-white/10 hover:bg-white/20",
@@ -88,7 +79,7 @@ export function Nav() {
 
           <button
             onClick={open}
-            className="btn-premium inline-flex items-center gap-2 rounded-full min-h-11 px-4 py-2 text-sm font-semibold"
+            className="btn-premium hidden min-h-11 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold xl:inline-flex"
           >
             <span className="hidden sm:inline">{t("nav_cta")}</span>
             <span className="sm:hidden">{t("nav_cta_short")}</span>
@@ -99,7 +90,7 @@ export function Nav() {
             <DialogPrimitive.Trigger
               aria-label={t("nav_menu_open")}
               className={cn(
-                "inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors lg:hidden",
+                "inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors xl:hidden",
                 solid
                   ? "border-border bg-secondary hover:bg-accent"
                   : "border-white/30 bg-white/10 hover:bg-white/20",
@@ -131,7 +122,7 @@ export function Nav() {
                 </DialogPrimitive.Title>
 
                 <div className="flex h-16 items-center justify-between border-b border-border px-6">
-                  <UploadedLogo className="h-6 w-auto text-[#055548] dark:text-white" />
+                  <UploadedLogo className="w-[132px]" />
                   <DialogPrimitive.Close
                     aria-label={t("nav_menu_close")}
                     className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-secondary hover:bg-accent"
@@ -212,10 +203,10 @@ function LangSwitcher({
           aria-pressed={lang === l}
           onClick={() => setLang(l)}
           className={cn(
-            "rounded-full min-h-9 px-2.5 py-1 transition-colors",
+            "rounded-full min-h-11 min-w-11 px-2.5 py-1 transition-colors",
             lang === l
               ? scrolled
-                ? "bg-foreground text-background"
+                ? "bg-primary text-primary-foreground"
                 : "bg-white text-primary-deep"
               : "opacity-70 hover:opacity-100",
           )}

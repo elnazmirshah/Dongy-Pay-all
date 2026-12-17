@@ -1,13 +1,14 @@
-import type { SVGProps } from "react";
+import Image from "next/image";
 
-// Artwork traced from the supplied logo_dongy_footer.svg (embedded raster).
-// The original letter shapes and lifted slice are retained; currentColor
-// allows the dark green lettering to become light on dark surfaces.
-export function UploadedLogo({ className, ...props }: SVGProps<SVGSVGElement>) {
+// Original supplied artwork, kept unmodified. Its dark lettering uses a
+// light surface when the website is in dark mode.
+export function UploadedLogo({ className = "", tagline = false }: { className?: string; tagline?: boolean }) {
   return (
-    <svg viewBox="0 0 2076 473" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dongy" className={className} {...props}>
-      <path fill="currentColor" fillRule="evenodd" d="M1709 56L1856 288L1856 443L1923 443L1924 287L2073 56L1991 56L1891 213L1888 211L1793 56Z M935 56L935 443L1006 442L1007 173L1211 443L1280 442L1280 56L1209 56L1208 319L1153 250L1006 56Z M1 56L1 442L172 443L212 438L245 427L273 412L291 399L313 377L334 347L351 307L359 263L358 223L350 185L334 149L316 123L293 100L272 85L249 73L213 61L181 56Z M74 125L179 125L192 127L212 133L233 144L245 153L263 172L277 196L284 217L287 237L285 274L279 295L268 317L257 332L235 352L212 365L181 373L75 374L73 372Z M1513 51L1483 57L1462 64L1433 78L1403 99L1385 116L1370 134L1348 172L1337 202L1331 235L1332 278L1343 321L1358 352L1384 387L1411 411L1431 424L1451 434L1480 444L1525 451L1564 450L1599 443L1629 432L1668 410L1698 384L1698 239L1532 239L1532 299L1629 299L1631 301L1631 348L1607 365L1580 376L1556 381L1523 381L1497 376L1465 362L1450 351L1433 334L1425 323L1413 300L1405 269L1405 234L1412 205L1430 172L1448 153L1472 136L1495 126L1523 120L1553 120L1574 124L1591 130L1610 140L1629 155L1640 167L1691 117L1681 106L1658 87L1637 74L1613 63L1587 55L1564 51Z M614 26L570 34L547 42L520 55L490 75L461 103L447 121L433 144L416 185L408 222L407 268L416 314L425 338L436 360L457 390L486 419L518 441L557 459L598 469L645 471L689 464L720 453L761 430L781 414L801 394L813 379L829 353L846 312L854 270L854 226L851 205L849 203L654 245L631 248L626 241L665 110L686 32L651 26Z" />
-      <path fill="#57B25A" d="M728 2L725 5L667 208L671 209L878 165L881 160L881 155L870 120L854 90L830 59L802 34L774 16L740 2Z" />
-    </svg>
+    <span className={"inline-flex max-w-full shrink-0 flex-col items-start justify-center gap-1 " + className}>
+      <span className="inline-flex max-w-full w-full rounded-md dark:bg-[#f7faf8] dark:px-1.5 dark:py-1">
+        <Image src="/brand/logo-dongy-original.svg" alt="Dongy" width={2172} height={569} unoptimized className="block h-auto w-full max-w-full" />
+      </span>
+      {tagline && <span className="text-[9px] font-semibold uppercase leading-tight tracking-[.12em] text-muted-foreground">Split. Pay. Enjoy together.</span>}
+    </span>
   );
 }

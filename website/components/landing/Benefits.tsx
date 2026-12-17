@@ -1,9 +1,8 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock3, HandCoins, ListChecks, Users } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
 import { useWaitlist } from "./WaitlistContext";
-import { FeatureCard } from "./FeatureCard";
 
 type Benefit = {
   stat: string;
@@ -55,73 +54,20 @@ const BENEFITS: Benefit[] = [
   },
 ];
 
+const benefitIcons = [Clock3, Users, HandCoins, ListChecks, CheckCircle2];
 export function Benefits() {
-  const { lang, t } = useLanguage();
-  const { open } = useWaitlist();
-
-  const renderCard = (b: Benefit, delay: number) => (
-    <FeatureCard
-      delay={delay}
-      className="glass-card h-full rounded-2xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
-      header={
-        <div className="mb-3 text-2xl font-bold text-primary tabular-nums">
-          {b.stat}
-        </div>
-      }
-      title={lang === "NL" ? b.title_nl : b.title_en}
-      body={lang === "NL" ? b.body_nl : b.body_en}
-    />
-  );
-
-  return (
-    <section id="benefits" className="relative overflow-hidden py-14 md:py-20">
-      <div
-        aria-hidden="true"
-        className="radial-blur"
-        style={{
-          left: "50%",
-          top: 40,
-          transform: "translateX(-50%)",
-          width: 600,
-          height: 400,
-          opacity: 0.18,
-          background: "var(--primary-glow)",
-        }}
-      />
-      <div className="relative mx-auto max-w-7xl px-6">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-balance text-3xl font-semibold tracking-tight text-gradient md:text-5xl">
-            {t("benefits_title")}
-          </h2>
-          <p className="mx-auto mt-4 text-pretty text-base text-muted-foreground md:text-lg">
-            {t("benefits_sub")}
-          </p>
-        </div>
-
-        <div className="mt-14 flex flex-wrap justify-center gap-4 sm:gap-6">
-          {BENEFITS.map((b, i) => (
-            <div
-              key={b.title_en}
-              className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
-            >
-              {renderCard(b, i * 0.09)}
-            </div>
-          ))}
-        </div>
-
-
-
-        <div className="mt-14 flex flex-col items-center gap-3 text-center">
-          <button
-            onClick={open}
-            className="btn-premium inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
-          >
-            {t("benefits_cta")}
-            <ArrowRight size={16} strokeWidth={2} />
-          </button>
-          <p className="text-sm text-muted-foreground">{t("benefits_note")}</p>
-        </div>
+  const { lang,t }=useLanguage();
+  const { open }=useWaitlist();
+  return <section id="benefits" className="py-12 md:py-20">
+    <div className="mx-auto max-w-7xl px-5 sm:px-6">
+      <div className="max-w-3xl"><h2 className="text-balance text-3xl font-semibold tracking-tight md:text-5xl">{t("benefits_title")}</h2><p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">{t("benefits_sub")}</p></div>
+      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:gap-4">
+        {BENEFITS.map((b,i)=>{const Icon=benefitIcons[i];return <article key={b.title_en} className={"flex items-start gap-4 rounded-2xl border border-border p-5 sm:p-6 "+(i===4?"bg-accent sm:col-span-2 sm:items-center":"bg-card")}>
+          <div className={"inline-flex size-12 shrink-0 items-center justify-center rounded-xl "+(i===4?"bg-primary text-primary-foreground":"bg-accent text-accent-foreground")}><Icon size={23} strokeWidth={1.8} aria-hidden="true"/></div>
+          <div><h3 className="text-lg font-semibold sm:text-xl">{lang==="NL"?b.title_nl:b.title_en}</h3><p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground">{lang==="NL"?b.body_nl:b.body_en}</p></div>
+        </article>})}
       </div>
-    </section>
-  );
+      <div className="mt-8 flex flex-col items-start gap-3"><button onClick={open} className="btn-premium inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-base font-semibold">{t("benefits_cta")}<ArrowRight size={18} aria-hidden="true"/></button><p className="text-sm leading-relaxed text-muted-foreground">{t("benefits_note")}</p></div>
+    </div>
+  </section>;
 }

@@ -138,6 +138,7 @@ export function WaitlistDialog({ open, onOpenChange }: WaitlistDialogProps) {
               <Label htmlFor="waitlist-restaurant">{t("dlg_restaurant")}</Label>
               <Input
                 id="waitlist-restaurant"
+                className="min-h-11 text-base"
                 autoComplete="organization"
                 aria-invalid={!!errors.restaurant}
                 aria-describedby={errors.restaurant ? "error-restaurant" : undefined}
@@ -145,7 +146,7 @@ export function WaitlistDialog({ open, onOpenChange }: WaitlistDialogProps) {
                 {...register("restaurant")}
               />
               {errors.restaurant && (
-                <p id="error-restaurant" className="text-xs text-destructive" role="alert">{errors.restaurant.message}</p>
+                <p id="error-restaurant" className="text-sm text-destructive" role="alert">{errors.restaurant.message}</p>
               )}
             </div>
 
@@ -154,6 +155,7 @@ export function WaitlistDialog({ open, onOpenChange }: WaitlistDialogProps) {
               <Input
                 id="waitlist-email"
                 type="email"
+                className="min-h-11 text-base"
                 autoComplete="email"
                 aria-invalid={!!errors.email}
                 aria-describedby={errors.email ? "error-email" : undefined}
@@ -161,7 +163,7 @@ export function WaitlistDialog({ open, onOpenChange }: WaitlistDialogProps) {
                 {...register("email")}
               />
               {errors.email && (
-                <p id="error-email" className="text-xs text-destructive" role="alert">{errors.email.message}</p>
+                <p id="error-email" className="text-sm text-destructive" role="alert">{errors.email.message}</p>
               )}
             </div>
 
@@ -171,6 +173,7 @@ export function WaitlistDialog({ open, onOpenChange }: WaitlistDialogProps) {
                 id="waitlist-phone"
                 type="tel"
                 inputMode="tel"
+                className="min-h-11 text-base"
                 autoComplete="tel"
                 placeholder="+31 6 1234 5678"
                 aria-invalid={!!errors.phone}
@@ -178,7 +181,7 @@ export function WaitlistDialog({ open, onOpenChange }: WaitlistDialogProps) {
                 {...register("phone")}
               />
               {errors.phone && (
-                <p id="error-phone" className="text-xs text-destructive" role="alert">{errors.phone.message}</p>
+                <p id="error-phone" className="text-sm text-destructive" role="alert">{errors.phone.message}</p>
               )}
             </div>
 
@@ -186,13 +189,14 @@ export function WaitlistDialog({ open, onOpenChange }: WaitlistDialogProps) {
               <Label htmlFor="waitlist-city">{t("dlg_city")} ({t("optional")})</Label>
               <Input
                 id="waitlist-city"
+                className="min-h-11 text-base"
                 autoComplete="address-level2"
                 aria-invalid={!!errors.city}
                 aria-describedby={errors.city ? "error-city" : undefined}
                 {...register("city")}
               />
               {errors.city && (
-                <p id="error-city" className="text-xs text-destructive" role="alert">{errors.city.message}</p>
+                <p id="error-city" className="text-sm text-destructive" role="alert">{errors.city.message}</p>
               )}
             </div>
 
