@@ -18,7 +18,7 @@ export function Intro() {
         <h2
 
 
-          className="text-balance text-3xl font-semibold tracking-tight text-gradient md:text-5xl"
+          className="w-full text-center text-balance text-3xl font-semibold tracking-tight text-gradient md:text-5xl"
         >
           {t("intro_title")}
         </h2>
@@ -29,7 +29,7 @@ export function Intro() {
         >
           {t("intro_body")}
         </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
           {PILLS.map((p) => {
             const Icon = p.icon;
             return (

@@ -92,10 +92,10 @@ export function PainPoints() {
           bodyClassName="text-white/70"
           header={
             <div
-              className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl"
+              className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl"
               style={{ background: "rgba(255,255,255,0.08)" }}
             >
-              <Icon size={20} strokeWidth={1.6} style={{ color: "#ffffff" }} />
+              <Icon size={22} strokeWidth={1.6} style={{ color: "#ffffff" }} />
             </div>
           }
           title={lang === "NL" ? p.title_nl : p.title_en}
@@ -106,7 +106,7 @@ export function PainPoints() {
   };
 
   return (
-    <section className="relative overflow-hidden py-20" style={{ background: "#061E14" }}>
+    <section className="relative overflow-hidden py-14 md:py-20" style={{ background: "#061E14" }}>
       <div
         aria-hidden="true"
         className="absolute inset-0"
@@ -144,7 +144,7 @@ export function PainPoints() {
       <div className="relative z-[2] mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-3xl text-center">
           <h2
-            className="text-balance text-3xl font-semibold tracking-tight md:text-5xl"
+            className="w-full text-center text-balance text-3xl font-semibold tracking-tight md:text-5xl"
             style={{ color: "#ffffff" }}
           >
             {t("pain_title")}
@@ -157,7 +157,7 @@ export function PainPoints() {
           </p>
         </div>
 
-        <div className="mt-12 flex flex-wrap justify-center gap-4 md:gap-5">
+        <div className="mt-10 flex flex-wrap justify-center gap-4 md:gap-5">
           {PAIN.map((p, i) => (
             <div
               key={p.title_en}

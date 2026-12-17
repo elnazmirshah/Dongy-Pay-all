@@ -53,10 +53,10 @@ export function Nav() {
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-[70] focus:rounded-lg focus:bg-background focus:px-4 focus:py-3 focus:text-foreground">{lang === "NL" ? "Naar hoofdinhoud" : "Skip to content"}</a>
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link href="/" aria-label="Dongy home" className="flex shrink-0 items-center">
-          <UploadedLogo className={cn("h-6 w-auto shrink-0", solid ? "text-[#055548] dark:text-white" : "text-white")} />
+          <UploadedLogo className={cn("h-7 w-auto shrink-0 lg:h-8", solid ? "text-[#055548] dark:text-white" : "text-white")} />
         </Link>
 
-        <nav className="hidden items-center gap-5 text-sm font-medium lg:flex">
+        <nav className="hidden items-center gap-5 text-sm font-medium xl:flex">
           {links.map((l) => {
             const isAnchor = l.href.startsWith("#") || l.href === "/demo";
             const Cmp: typeof Link | "a" = isAnchor ? "a" : Link;
@@ -69,7 +69,7 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <div className="hidden lg:inline-flex">
+          <div className="hidden xl:inline-flex">
             <LangSwitcher lang={lang} setLang={setLang} scrolled={solid} />
           </div>
 
@@ -77,7 +77,7 @@ export function Nav() {
             onClick={toggle}
             aria-label={lang === "NL" ? "Thema wijzigen" : "Toggle theme"}
             className={cn(
-              "hidden h-11 w-11 items-center justify-center rounded-full border transition-colors lg:inline-flex",
+              "hidden h-11 w-11 items-center justify-center rounded-full border transition-colors xl:inline-flex",
               solid
                 ? "border-border bg-secondary hover:bg-accent"
                 : "border-white/30 bg-white/10 hover:bg-white/20",
@@ -99,7 +99,7 @@ export function Nav() {
             <DialogPrimitive.Trigger
               aria-label={t("nav_menu_open")}
               className={cn(
-                "inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors lg:hidden",
+                "inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors xl:hidden",
                 solid
                   ? "border-border bg-secondary hover:bg-accent"
                   : "border-white/30 bg-white/10 hover:bg-white/20",
@@ -131,7 +131,7 @@ export function Nav() {
                 </DialogPrimitive.Title>
 
                 <div className="flex h-16 items-center justify-between border-b border-border px-6">
-                  <UploadedLogo className="h-6 w-auto text-[#055548] dark:text-white" />
+                  <UploadedLogo className="h-7 w-auto text-[#055548] dark:text-white" />
                   <DialogPrimitive.Close
                     aria-label={t("nav_menu_close")}
                     className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-secondary hover:bg-accent"
@@ -212,7 +212,7 @@ function LangSwitcher({
           aria-pressed={lang === l}
           onClick={() => setLang(l)}
           className={cn(
-            "rounded-full min-h-9 px-2.5 py-1 transition-colors",
+            "rounded-full min-h-10 px-2.5 py-1 transition-colors",
             lang === l
               ? scrolled
                 ? "bg-foreground text-background"

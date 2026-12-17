@@ -90,7 +90,7 @@ export function Benefits() {
       />
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-balance text-3xl font-semibold tracking-tight text-gradient md:text-5xl">
+          <h2 className="w-full text-center text-balance text-3xl font-semibold tracking-tight text-gradient md:text-5xl">
             {t("benefits_title")}
           </h2>
           <p className="mx-auto mt-4 text-pretty text-base text-muted-foreground md:text-lg">
@@ -98,7 +98,7 @@ export function Benefits() {
           </p>
         </div>
 
-        <div className="mt-14 flex flex-wrap justify-center gap-4 sm:gap-6">
+        <div className="mt-10 flex flex-wrap justify-center gap-4 sm:gap-6">
           {BENEFITS.map((b, i) => (
             <div
               key={b.title_en}
@@ -111,10 +111,10 @@ export function Benefits() {
 
 
 
-        <div className="mt-14 flex flex-col items-center gap-3 text-center">
+        <div className="mt-10 flex flex-col items-center gap-3 text-center">
           <button
             onClick={open}
-            className="btn-premium inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+            className="btn-premium inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
           >
             {t("benefits_cta")}
             <ArrowRight size={16} strokeWidth={2} />

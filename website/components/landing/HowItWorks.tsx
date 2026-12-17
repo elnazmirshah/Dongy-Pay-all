@@ -83,7 +83,7 @@ export function HowItWorks() {
     >
       <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-balance text-3xl font-semibold tracking-tight text-gradient md:text-5xl">
+          <h2 className="w-full text-center text-balance text-3xl font-semibold tracking-tight text-gradient md:text-5xl">
             {t("how_title")}
           </h2>
         </div>
@@ -96,10 +96,10 @@ export function HowItWorks() {
 
 
 
-        <div className="mt-14 flex flex-col items-center gap-3">
+        <div className="mt-10 flex flex-col items-center gap-3">
           <button
             onClick={open}
-            className="btn-premium inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+            className="btn-premium inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
           >
             {t("cta_btn")}
             <ArrowRight size={16} strokeWidth={2} />

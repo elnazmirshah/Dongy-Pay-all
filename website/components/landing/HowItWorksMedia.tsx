@@ -11,8 +11,8 @@ function PhoneScreenshot({ file, width, height, alt }: {
   alt: string;
 }) {
   return (
-    <div className="flex h-[400px] w-full items-center justify-center">
-      <div className="relative w-full max-w-[184px] overflow-hidden rounded-[1.45rem] border-[5px] border-[#17251e] bg-[#17251e] shadow-xl ring-1 ring-white/20">
+    <div className="flex h-[420px] w-full items-center justify-center">
+      <div className="relative w-full max-w-[196px] overflow-hidden rounded-[1.45rem] border-[5px] border-[#17251e] bg-[#17251e] shadow-xl ring-1 ring-white/20">
         <Image src={ASSET + file} width={width} height={height} alt={alt} unoptimized className="block h-auto w-full rounded-[1.1rem]" />
       </div>
     </div>
@@ -21,10 +21,10 @@ function PhoneScreenshot({ file, width, height, alt }: {
 
 export function QRStand() {
   return (
-    <div className="flex h-[400px] w-full items-center justify-center">
+    <div className="flex h-[420px] w-full items-center justify-center">
       <Image src={ASSET + "qr-table-stand.webp"} width={359} height={424}
         alt="Illustrative Dongy Scan to Pay QR code on a restaurant tabletop stand"
-        unoptimized className="h-auto w-full max-w-[260px] rounded-xl object-contain shadow-xl" />
+        unoptimized className="h-auto w-full max-w-[232px] rounded-xl object-contain shadow-xl" />
     </div>
   );
 }

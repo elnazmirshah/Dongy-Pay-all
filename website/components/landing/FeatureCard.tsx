@@ -82,7 +82,7 @@ export function FeatureCard(props: FeatureCardProps) {
           </div>
         </>
       ) : (
-        <div className="p-5 sm:p-7">
+        <div className="p-5 sm:p-6">
           {props.header}
           <h3 className={`font-semibold ${titleSize} ${titleClassName ?? ""}`}>
             {title}
