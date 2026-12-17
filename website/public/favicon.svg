@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-label="Dongy logo">
+  <defs>
+    <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06594d"/>
+      <stop offset="1" stop-color="#005348"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#59b45b"/>
+      <stop offset="1" stop-color="#53aa53"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main circular body -->
+  <path fill="url(#dark)" d="
+    M 290 50
+    L 232 249
+    Q 229 260 240 266
+    L 454 221
+    A 223.6 223.6 0 1 1 290 50
+    Z"/>
+
+  <!-- Upper-right segment -->
+  <path fill="url(#green)" d="
+    M 331 20
+    Q 328 22 326 34
+    L 270 226
+    Q 269 230 274 229
+    L 481 184
+    Q 486 182 484 173
+    A 210.9 210.9 0 0 0 343 20
+    L 331 20
+    Z"/>
+</svg>

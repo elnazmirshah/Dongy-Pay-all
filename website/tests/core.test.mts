@@ -1,0 +1,11 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { normalizeDutchPhone } from "../lib/phone.ts";
+import { transactionCost, splitTotal, MONTHLY_CENTS } from "../lib/calculations.ts";
+import { PRICING_FEE_ROWS } from "../lib/pricing.ts";
+test("Dutch numbers normalize to E.164",()=>{for(const phone of ["06 1234 5678","+31 6 1234 5678","0031 6 1234 5678"])assert.equal(normalizeDutchPhone(phone),"+31612345678");});
+test("invalid and empty numbers are rejected",()=>{for(const phone of ["000000","","+44 123456789","+31012345678"])assert.equal(normalizeDutchPhone(phone),null);});
+test("split and tip match the mock",()=>assert.deepEqual(splitTotal([2450,1400,950],10),{subtotal:4800,tip:480,total:5280}));
+test("empty selection is zero",()=>assert.equal(splitTotal([],15).total,0));
+test("fees and platform remain separate",()=>{assert.equal(transactionCost(2500,"ideal").total,39);assert.equal(transactionCost(2500,"eea").total,73);assert.equal(transactionCost(2500,"international").total,116);assert.equal(MONTHLY_CENTS+200*transactionCost(2500,"ideal").total,12700);});
+test("public NL debit fee matches online route",()=>assert.equal(PRICING_FEE_ROWS.find(r=>r.id==="debit")?.fees.nl.fee,"1.5% + €0.25"));
