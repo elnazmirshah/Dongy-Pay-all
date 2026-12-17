@@ -45,7 +45,8 @@ export function FeatureCard(props: FeatureCardProps) {
     className ??
     "h-full w-full overflow-hidden rounded-2xl border border-border bg-card shadow-sm";
 
-  const titleSize = "text-lg sm:text-xl";
+  const titleSize =
+    props.layout === "media" ? "text-lg sm:text-xl" : "text-base sm:text-lg";
 
   return (
     <div
@@ -61,9 +62,9 @@ export function FeatureCard(props: FeatureCardProps) {
 
       {props.layout === "media" ? (
         <>
-          <div className="relative flex flex-col bg-secondary/70">
+          <div className="relative min-h-[310px] bg-gradient-to-br from-accent/40 via-background to-accent/60">
             {props.badge}
-            <div className="flex min-h-0 items-center justify-center px-4 pb-5 pt-14 sm:min-h-[530px]">
+            <div className="flex min-h-[310px] items-center justify-center px-3 pt-10 pb-4">
               {props.media}
             </div>
           </div>
@@ -72,7 +73,7 @@ export function FeatureCard(props: FeatureCardProps) {
               {title}
             </h3>
             <p
-              className={`mt-2 break-words text-base leading-relaxed ${
+              className={`mt-2 break-words text-[13px] leading-relaxed sm:text-sm ${
                 bodyClassName ?? "text-muted-foreground"
               }`}
             >
@@ -81,13 +82,13 @@ export function FeatureCard(props: FeatureCardProps) {
           </div>
         </>
       ) : (
-        <div className="p-5 sm:p-6">
+        <div className="p-5 sm:p-7">
           {props.header}
           <h3 className={`font-semibold ${titleSize} ${titleClassName ?? ""}`}>
             {title}
           </h3>
           <p
-            className={`mt-2 text-base leading-relaxed ${
+            className={`mt-2 text-[13px] leading-relaxed sm:text-sm ${
               bodyClassName ?? "text-muted-foreground"
             }`}
           >

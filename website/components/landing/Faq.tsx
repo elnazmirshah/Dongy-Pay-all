@@ -1,5 +1,4 @@
 "use client";
-import { ChevronDown, Mail } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
 export function Faq(){
  const {lang}=useLanguage();const nl=lang==="NL";
@@ -15,9 +14,5 @@ export function Faq(){
  ["How are payments secured?","This website does not process payments or card details. The planned payment flow uses a payment provider; the final security and payment arrangements will be confirmed before launch."],
  ["What does the pilot cost?","A six-month pilot is proposed. Any subscription waivers, transaction fees and other terms will be agreed in writing."],
  ["Can I discuss a demo?","Email hello@dongypay.com to request a conversation."]];
- return <section className="border-y border-border bg-secondary/50 py-12 md:py-20"><div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
- <div><h2 className="text-balance text-3xl font-semibold tracking-tight md:text-5xl">{nl?"Veelgestelde vragen":"Frequently asked questions"}</h2>
- <a className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full border border-primary px-5 text-base font-semibold text-primary hover:bg-accent" href="mailto:hello@dongypay.com?subject=DongyPay%20demo"><Mail size={18} aria-hidden="true"/>{nl?"Vraag een demo aan":"Request a demo"}</a></div>
- <div className="divide-y divide-border rounded-2xl border border-border bg-card px-4 sm:px-6">{rows.map(([q,a])=><details key={q} className="group py-2"><summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-lg text-base font-semibold [&::-webkit-details-marker]:hidden">{q}<ChevronDown size={20} className="shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true"/></summary><p className="pb-4 pr-6 text-base leading-relaxed text-muted-foreground">{a}</p></details>)}</div>
- </div></section>;
+ return <section className="mx-auto max-w-3xl px-5 py-14 md:py-20"><h2 className="text-3xl font-semibold">{nl?"Veelgestelde vragen":"Frequently asked questions"}</h2><div className="mt-6 divide-y rounded-2xl border bg-card px-5">{rows.map(([q,a])=><details key={q} className="py-4"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{a}</p></details>)}</div><a className="mt-6 inline-flex min-h-12 items-center rounded-full border border-primary px-5 font-semibold text-primary" href="mailto:hello@dongypay.com?subject=DongyPay%20demo">{nl?"Vraag een demo aan":"Request a demo"}</a></section>;
 }

@@ -13,7 +13,7 @@ const PILLS = [
 export function Intro() {
   const { t } = useLanguage();
   return (
-    <section id="about" className="py-12 md:py-16">
+    <section id="about" className="py-14 md:py-20">
       <div className="mx-auto max-w-5xl px-6 text-center">
         <h2
 
@@ -25,11 +25,11 @@ export function Intro() {
         <p
 
 
-          className="mx-auto mt-4 max-w-3xl text-pretty text-base text-muted-foreground md:text-lg"
+          className="mx-auto mt-6 max-w-3xl text-pretty text-base text-muted-foreground md:text-lg"
         >
           {t("intro_body")}
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
           {PILLS.map((p) => {
             const Icon = p.icon;
             return (
