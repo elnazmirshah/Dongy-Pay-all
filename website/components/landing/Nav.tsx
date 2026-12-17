@@ -36,6 +36,7 @@ export function Nav() {
     { href: "/#about", label: t("nav_about") },
     { href: "/#how", label: t("nav_for_restaurants") },
     { href: "/pricing", label: t("nav_pricing") },
+    { href: "/demo", label: "Demo" },
   ];
 
   const active = (href: string) => href === "/pricing" ? pathname.startsWith("/pricing") : href === pathname;
@@ -57,7 +58,7 @@ export function Nav() {
 
         <nav className="hidden items-center gap-5 text-sm font-medium lg:flex">
           {links.map((l) => {
-            const isAnchor = l.href.startsWith("#");
+            const isAnchor = l.href.startsWith("#") || l.href === "/demo";
             const Cmp: typeof Link | "a" = isAnchor ? "a" : Link;
             return (
               <Cmp key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined} className={cn("hover:opacity-80", active(l.href) && "underline underline-offset-8")}>
@@ -141,7 +142,7 @@ export function Nav() {
 
                 <nav className="overflow-y-auto flex flex-1 flex-col gap-1 px-4 py-6">
                   {links.map((l) => {
-                    const isAnchor = l.href.startsWith("#");
+                    const isAnchor = l.href.startsWith("#") || l.href === "/demo";
                     const Cmp: typeof Link | "a" = isAnchor ? "a" : Link;
                     return (
                       <DialogPrimitive.Close key={l.href} asChild>

@@ -12,7 +12,7 @@ export default defineConfig({
     tanstackStart({
       server: { entry: "server" },
     }),
-    nitro({ preset: "node-server" }),
+    nitro({ preset: process.env.VERCEL === "1" || process.env.NITRO_PRESET === "vercel" ? "vercel" : "node-server" }),
     viteReact(),
   ],
 });
